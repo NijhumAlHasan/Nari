@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import MapView, { Marker, Polygon, PROVIDER_GOOGLE } from 'react-native-maps';
-import { AlertTriangle, ExternalLink, ShieldCheck } from 'lucide-react-native';
+import { AlertTriangle, ExternalLink } from 'lucide-react-native';
 import { NariHeader } from '../../../components/NariHeader';
 import { DHAKA_CENTER, SAFE_SPOTS, SAFETY_ZONES } from '../../../data/mockSafetyData';
 import { getApi, postApi } from '../../../services/apiClient';
@@ -110,11 +110,25 @@ export default function SafeMapScreen() {
       <View style={styles.mapWrap}>
         {Platform.OS === 'web' ? (
           <View style={styles.webFallback}>
-            <ShieldCheck size={36} color={colors.deepMagenta} />
-            <Text style={styles.webTitle}>Safe Map Preview (iOS & Android Native)</Text>
-            <Text style={styles.webSub}>
-              Showing {SAFETY_ZONES.length} area-scored zones and {filteredSpots.length} nearby safe spots in Dhaka.
-            </Text>
+            {React.createElement('iframe', {
+              title: 'NARI Google Safe Map',
+              src: `https://maps.google.com/maps?q=${selectedZone.coordinates[0]?.latitude ?? DHAKA_CENTER.latitude},${selectedZone.coordinates[0]?.longitude ?? DHAKA_CENTER.longitude}&z=14&output=embed`,
+              style: { width: '100%', height: '100%', border: 0 },
+              loading: 'lazy',
+            })}
+            <View style={styles.webZoneStrip}>
+              {zones.map((z) => (
+                <Pressable
+                  key={z.id}
+                  style={[styles.webZonePill, selectedZone.id === z.id && styles.webZonePillActive]}
+                  onPress={() => setSelectedZone(z)}
+                >
+                  <Text style={styles.webZoneText}>
+                    {z.name.split(' ')[0]} ({z.score})
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
           </View>
         ) : (
           <MapView
@@ -224,13 +238,30 @@ const styles = StyleSheet.create({
   mapWrap: { flex: 1, position: 'relative' },
   webFallback: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.lg,
+    position: 'relative',
+  },
+  webZoneStrip: {
+    position: 'absolute',
+    top: 12,
+    left: 12,
+    right: 12,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 8,
   },
-  webTitle: { fontSize: 16, fontWeight: '800', color: colors.ink },
-  webSub: { fontSize: 13, color: colors.inkMuted, textAlign: 'center' },
+  webZonePill: {
+    backgroundColor: 'rgba(255,255,255,0.92)',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  webZonePillActive: {
+    borderColor: colors.deepMagenta,
+    backgroundColor: colors.primaryPinkSoft,
+  },
+  webZoneText: { fontSize: 12, fontWeight: '700', color: colors.ink },
   reportFab: {
     position: 'absolute',
     right: spacing.md,

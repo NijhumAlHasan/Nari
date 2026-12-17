@@ -46,3 +46,5 @@ backend/data/
 .env
 backend/.env
 backend/.vercel
+.vercel
+.env*
