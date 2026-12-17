@@ -16,11 +16,14 @@
         "distribution": "internal"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://192.168.0.117:3000"
+        "EXPO_PUBLIC_API_URL": "https://backend-mu-ten-98.vercel.app"
       }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://backend-mu-ten-98.vercel.app"
+      }
     }
   },
   "submit": {

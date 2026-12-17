@@ -1,7 +1,6 @@
 import { Platform } from 'react-native';
 
-const DEFAULT_API_URL =
-  Platform.OS === 'web' ? 'http://localhost:3000' : 'http://192.168.0.117:3000';
+const DEFAULT_API_URL = 'https://backend-mu-ten-98.vercel.app';
 
 export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || DEFAULT_API_URL;
 

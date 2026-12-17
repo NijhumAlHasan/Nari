@@ -3,8 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
-import { readDb, writeDb } from './db.ts';
-import { ADMIN_HTML } from './adminHtml.ts';
+import { readDb, writeDb } from './db.js';
+import { ADMIN_HTML } from './adminHtml.js';
 
 dotenv.config();
 
@@ -621,6 +621,10 @@ app.get('/api/health', (req, res) => {
 });
 
 // Admin Control Dashboard
+app.get('/', (_req, res) => {
+  res.redirect('/admin');
+});
+
 app.get('/admin', (_req, res) => {
   res.type('html').send(ADMIN_HTML);
 });
@@ -834,7 +838,11 @@ app.delete('/api/community/posts/:id', (req, res) => {
   res.json({ ok: true, posts: db.communityPosts });
 });
 
-// Start standalone API server for NARI iOS & Android app
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`NARI Backend API running on http://0.0.0.0:${PORT}`);
-});
+// Start standalone API server locally; export app for Vercel Functions
+if (!process.env.VERCEL) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`NARI Backend API running on http://0.0.0.0:${PORT}`);
+  });
+}
+
+export default app;
