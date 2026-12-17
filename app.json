@@ -15,9 +15,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.nari.safety",
-      "config": {
-        "googleMapsApiKey": "YOUR_GOOGLE_MAPS_IOS_API_KEY"
-      },
+      "buildNumber": "1",
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "NARI uses your location to show nearby safe zones and share your GPS coordinates during an SOS emergency.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "NARI uses your location to share live GPS updates with your emergency contacts during an active SOS alert."
@@ -25,11 +23,7 @@
     },
     "android": {
       "package": "com.nari.safety",
-      "config": {
-        "googleMaps": {
-          "apiKey": "YOUR_GOOGLE_MAPS_ANDROID_API_KEY"
-        }
-      },
+      "versionCode": 1,
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION"
@@ -47,6 +41,7 @@
     },
     "plugins": [
       "expo-router",
+      "expo-location",
       "expo-audio",
       "expo-status-bar"
     ]
